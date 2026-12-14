@@ -1,23 +1,28 @@
 class Solution {
-    public int solve(int []coins,int amount,int n,int memo[][])
-    {
-        if(n==0) return 100000;
-        if(amount==0) return 0;
-        if(memo[n][amount]!=-1) return memo[n][amount];
-        if(coins[n-1]<=amount){
-            int include=1+solve(coins,amount-coins[n-1],n,memo);
-            int exclude=solve(coins,amount,n-1,memo);
-            return memo[n][amount]=Math.min(include,exclude);
-        }
-        else{
-            return memo[n][amount]=solve(coins,amount,n-1,memo);
-        }
-    }
     public int coinChange(int[] coins, int amount) {
-        int memo[][]=new int[coins.length+1][amount+1];
-        for(int a[]:memo){
-            Arrays.fill(a,-1);
+        int m=coins.length;
+        int dp[][]=new int[m+1][amount+1];
+        for(int i=0;i<=m;i++){
+            dp[i][0]=0;
         }
-       return solve(coins,amount,coins.length,memo)==100000?-1:solve(coins,amount,coins.length,memo); 
+        for(int j=1;j<=amount;j++)
+        {
+            dp[0][j]=100000;
+        }
+        for(int i=1;i<=m;i++)
+        {
+            for(int j=1;j<=amount;j++)
+            {
+                if(coins[i-1]<=j){
+                    int include=1+dp[i][j-coins[i-1]];
+                    int exclude=dp[i-1][j];
+                    dp[i][j]=Math.min(include,exclude);
+                }
+                else{
+                    dp[i][j]=dp[i-1][j];
+                }
+            }
+        }
+        return dp[m][amount]==100000?-1:dp[m][amount];
     }
 }
