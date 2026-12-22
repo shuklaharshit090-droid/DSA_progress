@@ -1,14 +1,12 @@
 class Solution {
-    public void moveZeroes(int[] nums) {
+    public void moveZeroes(int[] arr) {
         int low=0;
         int mid=0;
-        while(mid<nums.length)
-        {
-            if(nums[mid]!=0)
-            {
-                int temp=nums[mid];
-                nums[mid]=nums[low];
-                nums[low]=temp;
+        while(mid<arr.length){
+            if(arr[mid]!=0){
+                int temp=arr[mid];
+                arr[mid]=arr[low];
+                arr[low]=temp;
                 low++;
             }
             mid++;
